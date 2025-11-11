@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografik Inovasi Pembelajaran: API & AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5F5;
+            color: #0D1B2A;
+        }
+        :root {
+            --color-primary: #30BCED;
+            --color-secondary: #FC5130;
+            --color-accent: #F7B32B;
+            --color-neutral: #A2D0C1;
+            --color-text: #0D1B2A;
+            --color-bg-card: #ffffff;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 400px;
+            }
+        }
+        .chart-container-small {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+            max-height: 300px;
+        }
+        .stat-card {
+            background-color: var(--color-bg-card);
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+            padding-left: 2.5rem;
+        }
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0.25rem;
+            bottom: -0.5rem;
+            width: 2px;
+            background-color: var(--color-primary);
+        }
+        .timeline-item:last-child:before {
+            display: none;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+            height: 1.25rem;
+            width: 1.25rem;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            border: 3px solid var(--color-bg-card);
+        }
+        .flow-arrow {
+            font-size: 2.5rem;
+            color: var(--color-neutral);
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto max-w-6xl p-6 text-center">
+            <h1 class="text-3xl md:text-5xl font-extrabold" style="color: var(--color-text);">
+                Studi Kasus Inovasi Pembelajaran
+            </h1>
+            <h2 class="text-xl md:text-2xl font-semibold mt-2" style="color: var(--color-primary);">
+                Mengintegrasikan Koding, API & Kecerdasan Artifisial di Kelas
+            </h2>
+        </div>
+    </header>
+
+    <main class="container mx-auto max-w-6xl p-4 md:p-8">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            <section class="lg:col-span-2 stat-card">
+                <h2 class="text-2xl font-bold mb-4" style="color: var(--color-secondary);">SITUASI & TANTANGAN: Kesenjangan Keterampilan</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Pembelajaran pemrograman web tradisional sering terhenti pada teori abstrak, kesulitan menghubungkan siswa dengan kebutuhan industri modern. Siswa menghadapi empat tantangan utama:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="p-4 bg-gray-100 rounded-lg">
+                        <span class="text-4xl">🤔</span>
+                        <p class="font-semibold mt-2">1. Konsep API Abstrak</p>
+                        <p class="text-sm text-gray-600">Siswa sulit memvisualisasikan siklus request/response.</p>
+                    </div>
+                    <div class="p-4 bg-gray-100 rounded-lg">
+                        <span class="text-4xl">⏳</span>
+                        <p class="font-semibold mt-2">2. Keterbatasan Sumber Daya</p>
+                        <p class="text-sm text-gray-600">Tidak ada waktu/resource untuk membangun server backend sendiri.</p>
+                    </div>
+                    <div class="p-4 bg-gray-100 rounded-lg">
+                        <span class="text-4xl">🔄</span>
+                        <p class="font-semibold mt-2">3. Hambatan Koding Asinkron</p>
+                        <p class="text-sm text-gray-600">Kesulitan besar mengelola `async/await` atau `Promise`.</p>
+                    </div>
+                    <div class="p-4 bg-gray-100 rounded-lg">
+                        <span class="text-4xl">🐞</span>
+                        <p class="font-semibold mt-2">4. Keterampilan Debugging</p>
+                        <p class="text-sm text-gray-600">Bingung membaca pesan error jaringan atau parsing data.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lg:col-span-2 stat-card">
+                <h2 class="text-2xl font-bold mb-4" style="color: var(--color-primary);">AKSI: Inovasi Strategi 3-Pilar</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Untuk mengatasi tantangan tersebut, sebuah strategi 3-pilar diterapkan, mengubah fokus dari teori menjadi praktik berbasis proyek dunia nyata.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flex flex-col items-center text-center p-4 border-2 border-dashed rounded-lg" style="border-color: var(--color-accent);">
+                        <span class="text-5xl">📦</span>
+                        <h3 class="text-xl font-bold mt-2">1. API Publik & Proyek Riil</h3>
+                        <p class="mt-1 text-gray-600">Menggunakan API publik (seperti FakeStoreAPI) untuk membangun aplikasi katalog UMKM yang fungsional.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-4 border-2 border-dashed rounded-lg" style="border-color: var(--color-neutral);">
+                        <span class="text-5xl">🧩</span>
+                        <h3 class="text-xl font-bold mt-2">2. Mini-Proyek Terfokus</h3>
+                        <p class="mt-1 text-gray-600">Memulai dengan "Hello JSON" dan visualisasi siklus di *browser tools* untuk demistifikasi proses API.</p>
+                    </div>
+                    <div class="flex flex-col items-center text-center p-4 border-2 border-dashed rounded-lg" style="border-color: var(--color-secondary);">
+                        <span class="text-5xl">🤖</span>
+                        <h3 class="text-xl font-bold mt-2">3. Integrasi Asisten AI</h3>
+                        <p class="mt-1 text-gray-600">Menggunakan AI Generatif untuk membantu *debugging* error dan *refactoring* kode menjadi praktik modern.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="stat-card">
+                <h2 class="text-2xl font-bold mb-4" style="color: var(--color-primary);">HASIL: Lonjakan Keberhasilan Implementasi API</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Dampak paling signifikan terlihat pada kemampuan siswa untuk mengimplementasikan `fetch` API secara mandiri. Tingkat keberhasilan melonjak drastis setelah inovasi diterapkan.
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 justify-around items-center">
+                    <div class="text-center">
+                        <h3 class="text-xl font-semibold mb-2">SEBELUM Inovasi</h3>
+                        <div class="chart-container-small">
+                            <canvas id="beforeChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-xl font-semibold mb-2">SESUDAH Inovasi</h3>
+                        <div class="chart-container-small">
+                            <canvas id="afterChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stat-card">
+                <h2 class="text-2xl font-bold mb-4" style="color: var(--color-accent);">Fokus Penilaian: Mengutamakan Praktik</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Evaluasi disesuaikan untuk mencerminkan tujuan pembelajaran: mengukur keterampilan implementasi praktis lebih tinggi daripada pengetahuan konseptual murni.
+                </p>
+                <div class="chart-container">
+                    <canvas id="assessmentChart"></canvas>
+                </div>
+            </section>
+
+            <section class="lg:col-span-2 stat-card">
+                <h2 class="text-2xl font-bold mb-4" style="color: var(--color-primary);">Proses Pembelajaran: Rencana 2 Pertemuan</h2>
+                <p class="text-lg text-gray-700 mb-6">
+                    Inovasi ini diimplementasikan melalui rencana pembelajaran 2 pertemuan yang terfokus, mengintegrasikan AI sebagai kelanjutan dari pembelajaran API.
+                </p>
+                <div class="relative">
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <h3 class="text-xl font-semibold">Pertemuan 1: Konsep & Persiapan Data</h3>
+                        <p class="text-gray-600">Mempelajari konsep *Content-Based Filtering*, *Data Preprocessing* (membersihkan data API), dan pengenalan konseptual *Vectorization* (AI mengubah teks menjadi angka).</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+                        <h3 class="text-xl font-semibold">Pertemuan 2: Implementasi Logika AI</h3>
+                        <p class="text-gray-600">Mengimplementasikan fungsi *similarity scoring* sederhana (simulasi AI) di JavaScript untuk menemukan produk serupa, dan mengintegrasikan hasil rekomendasi ke dalam UI.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="lg:col-span-2">
+                <h2 class="text-2xl font-bold mb-6 text-center" style="color: var(--color-secondary);">REFLEKSI: Dampak Kualitatif</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="stat-card text-center">
+                        <span class="text-5xl">🚀</span>
+                        <h3 class="text-xl font-bold mt-2">Kemandirian Belajar</h3>
+                        <p class="mt-1 text-gray-600">Siswa menjadi lebih mandiri, menggunakan AI sebagai asisten *debugging* sebelum bertanya kepada guru.</p>
+                    </div>
+                    <div class="stat-card text-center">
+                        <span class="text-5xl">💼</span>
+                        <h3 class="text-xl font-bold mt-2">Portofolio Relevan Industri</h3>
+                        <p class="mt-1 text-gray-600">Siswa berhasil membangun aplikasi dinamis yang siap dipamerkan, meningkatkan kesiapan kerja.</p>
+                    </div>
+                    <div class="stat-card text-center">
+                        <span class="text-5xl">💡</span>
+                        <h3 class="text-xl font-bold mt-2">Dampak Lingkungan Sekolah</h3>
+                        <p class="mt-1 text-gray-600">Memicu diskusi antar-guru tentang potensi pemanfaatan AI di mata pelajaran non-teknis lainnya.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="text-center p-6 mt-8 bg-white shadow-inner">
+        <p class="text-gray-600">Infografik ini memvisualisasikan data dari Naskah Praktik Baik Inovasi Pembelajaran.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const palette = {
+                primary: '#30BCED',
+                secondary: '#FC5130',
+                accent: '#F7B32B',
+                neutral: '#A2D0C1',
+                text: '#0D1B2A',
+                gray: '#E5E7EB'
+            };
+
+            function tooltipTitleCallback(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+            
+            function wrapLabel(label, maxWidth = 16) {
+                const words = label.split(' ');
+                let lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + ' ' + word).trim().length > maxWidth) {
+                        if (currentLine) lines.push(currentLine);
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                }
+                if (currentLine) lines.push(currentLine);
+                return lines.length > 0 ? lines : [label];
+            }
+
+            const defaultOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                family: "'Inter', sans-serif",
+                                size: 14
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        },
+                        titleFont: {
+                            family: "'Inter', sans-serif"
+                        },
+                        bodyFont: {
+                            family: "'Inter', sans-serif"
+                        }
+                    }
+                }
+            };
+
+            const beforeCtx = document.getElementById('beforeChart');
+            if (beforeCtx) {
+                new Chart(beforeCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Berhasil', 'Gagal'],
+                        datasets: [{
+                            label: 'Tingkat Keberhasilan',
+                            data: [40, 60],
+                            backgroundColor: [palette.primary, palette.gray],
+                            borderColor: '#ffffff',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: { ...defaultOptions, cutout: '60%' }
+                });
+            }
+
+            const afterCtx = document.getElementById('afterChart');
+            if (afterCtx) {
+                new Chart(afterCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Berhasil', 'Gagal'],
+                        datasets: [{
+                            label: 'Tingkat Keberhasilan',
+                            data: [90, 10],
+                            backgroundColor: [palette.accent, palette.gray],
+                            borderColor: '#ffffff',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: { ...defaultOptions, cutout: '60%' }
+                });
+            }
+
+            const assessmentCtx = document.getElementById('assessmentChart');
+            if (assessmentCtx) {
+                const assessmentLabels = [
+                    wrapLabel('Pengetahuan Konseptual', 16),
+                    wrapLabel('Keterampilan Implementasi', 16)
+                ];
+                
+                new Chart(assessmentCtx.getContext('2d'), {
+                    type: 'pie',
+                    data: {
+                        labels: assessmentLabels,
+                        datasets: [{
+                            label: 'Bobot Penilaian',
+                            data: [40, 60],
+                            backgroundColor: [palette.neutral, palette.secondary],
+                            borderColor: '#ffffff',
+                            borderWidth: 3
+                        }]
+                    },
+                    options: defaultOptions
+                });
+            }
+        });
+    </script>
+</body>
+</html>
